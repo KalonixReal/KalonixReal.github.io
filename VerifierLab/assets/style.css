@@ -165,18 +165,75 @@ html.consent-open .site-foot{padding-bottom:calc(20px + var(--consent-space,15re
 }
 @media(max-width:370px){.foot-tools{column-gap:12px}.back-top{margin-left:0}.hero-links{gap:12px}.hero-copy p{font-size:15px}}
 @media(max-height:480px){.consent{position:relative;bottom:auto;right:auto;width:min(430px,calc(100% - 32px));margin:12px auto}html.consent-open .site-foot{padding-bottom:20px}html.consent-open{scroll-padding-bottom:0}}
-/* Content never starts hidden. Motion is opt-in to platform allowance; all controls work without it. */
+/* The source rail stays within the article's grid row, never above the next project. */
+@media screen and (min-width:901px) and (min-height:520px){
+ .resources{position:sticky;top:clamp(20px,5vh,52px);align-self:start}
+ .resources[data-too-tall]{position:static}
+ html[data-animations="on"] .resources:not([data-too-tall])::after{content:"";position:absolute;top:-1px;left:0;width:100%;height:3px;pointer-events:none;background:#36775b;transform:scaleX(var(--read-progress,0));transform-origin:left}
+}
+.style-tabs{position:relative}
+.style-tabs:not([hidden])~.style-panels{display:grid}
+.style-tabs:not([hidden])~.style-panels .style-panel{grid-area:1/1;align-self:start;min-width:0}
+.style-tabs:not([hidden])~.style-panels .style-panel[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+.card-title h3,.resource-link{position:relative}
+.card-title h3::after,.resource-link::after{content:"";position:absolute;inset:auto 0 -3px;height:1px;background:var(--green);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.resource-link::after{bottom:-1px}
+.card-arrow,.next-project>a>span{overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
  html[data-animations="on"]{scroll-behavior:smooth}
- html[data-animations="on"] .arrow,html[data-animations="on"] .card-arrow,html[data-animations="on"] .next-project a>span,html[data-animations="on"] .button,html[data-animations="on"] .card-title h3{transition:transform .24s var(--ease),color .18s,background .18s,border-color .18s}
- html[data-animations="on"] .navigation a:after,html[data-animations="on"] .foot-tools>a:after{transition:transform .24s var(--ease)}
- html[data-animations="on"] .card-image img{transition:transform .68s var(--ease)}
- html[data-animations="on"] .hero-title{animation:rise .65s var(--ease) both}
- html[data-animations="on"] .soft-arrival{animation:rise .46s var(--ease)}
- html[data-animations="on"] .consent-arrival{animation:rise .23s var(--ease)}
- html[data-animations="on"] .style-panel.is-fresh h3{animation:rise .25s var(--ease)}
- @media(hover:hover){html[data-animations="on"] .project-card:hover .card-image img{transform:scale(1.027)}html[data-animations="on"] .button:hover .arrow,html[data-animations="on"] .next-project a:hover .arrow{transform:translateX(2px)}html[data-animations="on"] .resource-link:hover .arrow,html[data-animations="on"] .mast-github:hover .arrow{transform:translate(1.5px,-1.5px)}}
+ html[data-animations="on"] .arrow,html[data-animations="on"] .card-arrow,html[data-animations="on"] .next-project a>span,html[data-animations="on"] .button,html[data-animations="on"] .card-title h3{transition:transform .26s var(--ease),color .18s,background .18s,border-color .18s}
+ html[data-animations="on"] .navigation a:after,html[data-animations="on"] .foot-tools>a:after,html[data-animations="on"] .card-title h3::after,html[data-animations="on"] .resource-link::after{transition:transform .34s var(--ease)}
+ html[data-animations="on"] .button:active{transform:translateY(1px)}
+ /* Opening sequence: a single reflection crosses the glass; the heading, copy and actions land separately. */
+ html[data-animations="on"]:not([data-route-arrival]) .hero-art::after{content:"";position:absolute;inset:-38% -36%;pointer-events:none;background:linear-gradient(113deg,transparent 42%,rgba(222,245,228,.13) 49%,rgba(231,250,235,.05) 52%,transparent 59%);opacity:0;animation:vl-reflect 1050ms 90ms cubic-bezier(.24,.6,.23,1) both}
+ html[data-animations="on"]:not([data-route-arrival]) :is(.hero-title,.detail-head h1){animation:vl-settle .63s var(--ease) both}
+ html[data-animations="on"]:not([data-route-arrival]) :is(.hero-copy p,.detail-head .lead){animation:vl-settle .59s .1s var(--ease) both}
+ html[data-animations="on"]:not([data-route-arrival]) .hero-links{animation:vl-settle .53s .19s var(--ease) both}
+ html[data-animations="on"] .consent-arrival{animation:vl-settle .25s var(--ease)}
+ /* Only the first intersection runs the gallery reveal; nothing ever waits hidden for an observer. */
+ html[data-animations="on"] .project-card.soft-arrival .card-image{animation:vl-plate-land .64s var(--ease) both}
+ html[data-animations="on"] .project-card.soft-arrival .card-title{animation:vl-settle .5s .075s var(--ease) both}
+ html[data-animations="on"] .project-card.soft-arrival>p{animation:vl-settle .48s .13s var(--ease) both}
+ html[data-animations="on"] .about-grid .soft-arrival{animation:vl-settle .52s var(--ease)}
+ html[data-animations="on"] .card-image img{transition:transform .61s var(--ease)}
+ html[data-animations="on"] .style-tabs[data-marked]::after{content:"";position:absolute;left:0;top:0;height:2px;width:var(--tab-w);pointer-events:none;background:#38795d;transform:translate(var(--tab-x),var(--tab-y));transition:transform .26s var(--ease),width .26s var(--ease)}
+ html[data-animations="on"] .style-panel.is-fresh h3{animation:vl-policy .32s var(--ease) both}
+ html[data-animations="on"] .style-panel.is-fresh p{animation:vl-policy .30s .045s var(--ease) both}
+ html[data-animations="on"] :is(.project-card:focus-visible,.project-card:hover) .card-title h3::after,html[data-animations="on"] .resource-link:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+ html[data-animations="on"] :is(.project-card:focus-visible,.project-card:hover) .card-arrow .arrow,html[data-animations="on"] .next-project a:is(:hover,:focus-visible) .arrow{animation:vl-arrow-through .34s var(--ease)}
+ @media(hover:hover) and (pointer:fine){
+  html[data-animations="on"] .project-card:hover .card-image img{transform:scale(1.052)}
+  html[data-animations="on"] .button:hover .arrow{transform:translateX(3px)}
+  html[data-animations="on"] :is(.resource-link,.mast-github):hover .arrow{transform:translate(2px,-2px)}
+ }
+ /* Compositor-driven gallery movement. Browsers without scroll timelines keep the still image. */
+ @supports(animation-timeline:view()){
+  html[data-animations="on"] .card-image{view-timeline-name:--vl-plate;view-timeline-axis:block}
+  html[data-animations="on"] .card-image img{scale:1.045;animation:vl-drift 1s linear both;animation-timeline:--vl-plate;animation-range:entry 0% exit 100%}
+ }
+ :root[data-animations="on"]::view-transition-group(vl-project-art){animation-duration:470ms;animation-timing-function:cubic-bezier(.2,.73,.18,1)}
+ :root[data-animations="on"]::view-transition-image-pair(vl-project-art){isolation:isolate;border-radius:4px;overflow:clip}
+ :root[data-animations="on"]::view-transition-old(vl-project-art),:root[data-animations="on"]::view-transition-new(vl-project-art){width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+ :root[data-animations="on"]::view-transition-old(vl-project-art){animation:none;opacity:0}
+ :root[data-animations="on"]::view-transition-new(vl-project-art){animation:none}
+ :root[data-animations="on"]::view-transition-old(vl-project-art):only-child{opacity:1;animation:vl-page-out .14s ease both}
+ :root[data-animations="on"]::view-transition-new(vl-project-art):only-child{animation:vl-page-in .22s ease both}
+ :root[data-animations="on"]::view-transition-group(root){animation-duration:220ms}
+ :root[data-animations="on"]::view-transition-old(root){animation:vl-page-out .14s ease both}
+ :root[data-animations="on"]::view-transition-new(root){animation:vl-page-in .22s ease-out both}
 }
-@keyframes rise{from{transform:translateY(7px)}to{transform:translateY(0)}}
+@keyframes vl-settle{from{opacity:.74;transform:translateY(13px)}to{opacity:1;transform:none}}
+@keyframes vl-reflect{0%{opacity:0;transform:translateX(-55%)}15%{opacity:.8}75%{opacity:.85}100%{opacity:0;transform:translateX(67%)}}
+@keyframes vl-plate-land{from{clip-path:inset(5% 2% 2% round 4px);transform:translateY(12px)}to{clip-path:inset(0 round 4px);transform:none}}
+@keyframes vl-drift{from{translate:0 -1.6%}to{translate:0 1.6%}}
+@keyframes vl-policy{from{opacity:.65;transform:translateX(var(--policy-step,10px))}to{opacity:1;transform:none}}
+@keyframes vl-arrow-through{0%{transform:none;opacity:1}44%{transform:translateX(95%);opacity:0}45%{transform:translateX(-95%);opacity:0}100%{transform:none;opacity:1}}
+@keyframes vl-page-out{from{opacity:1}to{opacity:0}}
+@keyframes vl-page-in{from{opacity:0}to{opacity:1}}
+@media print{
+ .style-tabs:not([hidden])~.style-panels{display:block}
+ .style-tabs:not([hidden])~.style-panels .style-panel[hidden]{visibility:visible}
+ .style-tabs:not([hidden])~.style-panels .variant-fallback{display:inline}
+}
 @media(pointer:coarse){.consent-actions .button,.style-tabs button,.mast-github,.navigation a{min-height:44px}.navigation{min-height:46px}.foot-tools>a,.foot-tools button{min-height:42px}}
 @media print{body{background:#fff}.consent,.site-foot,.navigation,.mast-github,.hero-links,.style-tabs,.crumb,.next-project,.skip-link{display:none!important}.shell{width:100%}.hero-art,.detail-art,.card-image{max-height:200px}.style-panel[hidden]{display:block!important}.detail-layout{display:block}.resources{margin-top:16px}html.consent-open .site-foot{padding-bottom:0}}
