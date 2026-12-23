@@ -47,8 +47,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #24775e;outline-offset:4p
 .navigation a:after,.foot-tools>a:not(.back-top):after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--green);transform:scaleX(0);transform-origin:left}
 .navigation a:hover:after,.navigation a:focus-visible:after,.foot-tools>a:not(.back-top):hover:after{transform:scaleX(1)}
 .hero{margin-top:clamp(20px,2.5vw,36px)}
-.hero-art{position:relative;overflow:hidden;isolation:isolate;background:#11242a;border-radius:5px 5px 0 0;aspect-ratio:2.4;max-height:580px}
-.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.hero-art{position:relative;overflow:hidden;isolation:isolate;background:#080c1b;border-radius:5px 5px 0 0;aspect-ratio:2.4;max-height:580px}
+/* Original artwork is opaque. Fade only its empty outer padding into the exact sampled navy. */
+.hero-art img{position:absolute;inset:50% auto auto 67%;transform:translate(-50%,-50%);width:clamp(285px,51%,690px);height:auto;aspect-ratio:1;max-width:none;mask-image:linear-gradient(90deg,transparent 13%,#000 22%,#000 78%,transparent 87%),linear-gradient(180deg,transparent 24%,#000 30%,#000 73%,transparent 81%);mask-composite:intersect}
 .hero-intro{position:relative;background:var(--paper);display:grid;grid-template-columns:minmax(0,.99fr) minmax(0,.94fr);width:min(92%,1090px);column-gap:clamp(22px,3.7vw,62px);align-items:center;margin-top:clamp(-35px,-2.3vw,-18px);padding:clamp(25px,3vw,45px) clamp(22px,3.5vw,54px) 0 0}
 .hero h1{font-size:clamp(63px,7.4vw,102px);font-weight:610;letter-spacing:-.033em;line-height:.91}
 .hero-copy{max-width:445px}
@@ -146,7 +147,7 @@ html.consent-open .site-foot{padding-bottom:calc(20px + var(--consent-space,15re
  .mast-top{grid-template-columns:1fr auto;gap:12px;min-height:63px}
  .brand{grid-column:1;justify-self:start;font-size:26px}.brand img{width:30px;height:30px}
  .mast-github{min-height:33px}.navigation{height:41px;gap:36px}
- .hero{margin-top:17px}.hero-art{aspect-ratio:1.9;border-radius:4px 4px 0 0}.hero-art img{object-position:92% center}
+ .hero{margin-top:17px}.hero-art{aspect-ratio:1.9;border-radius:4px 4px 0 0}.hero-art img{left:50%;width:min(95%,430px)}
  .hero-intro{width:96%;display:block;margin-top:-9px;padding:22px 10px 0 0}
  .hero h1{font-size:clamp(51px,12.2vw,80px)}.hero-copy{margin-top:15px}.hero-links{margin-top:14px}
  .index-section{margin-top:59px}.section-heading{margin-bottom:21px}
@@ -183,8 +184,7 @@ html.consent-open .site-foot{padding-bottom:calc(20px + var(--consent-space,15re
  html[data-animations="on"] .arrow,html[data-animations="on"] .card-arrow,html[data-animations="on"] .next-project a>span,html[data-animations="on"] .button,html[data-animations="on"] .card-title h3{transition:transform .26s var(--ease),color .18s,background .18s,border-color .18s}
  html[data-animations="on"] .navigation a:after,html[data-animations="on"] .foot-tools>a:after,html[data-animations="on"] .card-title h3::after,html[data-animations="on"] .resource-link::after{transition:transform .34s var(--ease)}
  html[data-animations="on"] .button:active{transform:translateY(1px)}
- /* Opening sequence: a single reflection crosses the glass; the heading, copy and actions land separately. */
- html[data-animations="on"]:not([data-route-arrival]) .hero-art::after{content:"";position:absolute;inset:-38% -36%;pointer-events:none;background:linear-gradient(113deg,transparent 42%,rgba(222,245,228,.13) 49%,rgba(231,250,235,.05) 52%,transparent 59%);opacity:0;animation:vl-reflect 1050ms 90ms cubic-bezier(.24,.6,.23,1) both}
+ /* A quiet opening: the logo remains still while the heading, copy and actions settle. */
  html[data-animations="on"]:not([data-route-arrival]) :is(.hero-title,.detail-head h1){animation:vl-settle .63s var(--ease) both}
  html[data-animations="on"]:not([data-route-arrival]) :is(.hero-copy p,.detail-head .lead){animation:vl-settle .59s .1s var(--ease) both}
  html[data-animations="on"]:not([data-route-arrival]) .hero-links{animation:vl-settle .53s .19s var(--ease) both}
@@ -222,7 +222,6 @@ html.consent-open .site-foot{padding-bottom:calc(20px + var(--consent-space,15re
  :root[data-animations="on"]::view-transition-new(root){animation:vl-page-in .22s ease-out both}
 }
 @keyframes vl-settle{from{opacity:.74;transform:translateY(13px)}to{opacity:1;transform:none}}
-@keyframes vl-reflect{0%{opacity:0;transform:translateX(-55%)}15%{opacity:.8}75%{opacity:.85}100%{opacity:0;transform:translateX(67%)}}
 @keyframes vl-plate-land{from{clip-path:inset(5% 2% 2% round 4px);transform:translateY(12px)}to{clip-path:inset(0 round 4px);transform:none}}
 @keyframes vl-drift{from{translate:0 -1.6%}to{translate:0 1.6%}}
 @keyframes vl-policy{from{opacity:.65;transform:translateX(var(--policy-step,10px))}to{opacity:1;transform:none}}
