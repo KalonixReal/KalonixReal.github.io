@@ -60,7 +60,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #24775e;outline-offset:4p
 .section-heading{border-top:1px solid var(--ink);padding-top:15px;margin-bottom:clamp(25px,3vw,42px)}
 .section-heading h2,.about-grid h2{font-size:clamp(38px,4.3vw,66px)}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,86px) var(--project-gap);align-items:start}
-.project-card{display:block;min-width:0}
+.project-card{display:block;min-width:0;position:relative;transform-origin:center;--active-card-scale:1.04}
+.project-card:focus-visible{z-index:1;transform:scale(var(--active-card-scale))}
+@media(hover:hover) and (pointer:fine){
+ .project-card:hover{z-index:1;transform:scale(var(--active-card-scale))}
+}
 /* Every project plate uses its original 3:2 artwork ratio, on the index and in each article. */
 .card-image,.detail-art{position:relative;aspect-ratio:3 / 2;overflow:hidden;isolation:isolate;line-height:0;background:#cfdbd0;border-radius:4px}
 .card-image img,.detail-art img{height:100%;width:100%;object-fit:cover}
@@ -190,14 +194,14 @@ html.consent-open .site-foot{padding-bottom:calc(20px + var(--consent-space,15re
  html[data-animations="on"] .project-card.soft-arrival .card-title{animation:vl-settle .5s .075s var(--ease) both}
  html[data-animations="on"] .project-card.soft-arrival>p{animation:vl-settle .48s .13s var(--ease) both}
  html[data-animations="on"] .about-grid .soft-arrival{animation:vl-settle .52s var(--ease)}
- html[data-animations="on"] .card-image img{transition:transform .61s var(--ease)}
+ /* Direct hover/focus still enlarges the entire tile when motion is reduced, only without interpolation. */
+ html[data-animations="on"] .project-card{transition:transform .24s var(--ease)}
  html[data-animations="on"] .style-tabs[data-marked]::after{content:"";position:absolute;left:0;top:0;height:2px;width:var(--tab-w);pointer-events:none;background:#38795d;transform:translate(var(--tab-x),var(--tab-y));transition:transform .26s var(--ease),width .26s var(--ease)}
  html[data-animations="on"] .style-panel.is-fresh h3{animation:vl-policy .32s var(--ease) both}
  html[data-animations="on"] .style-panel.is-fresh p{animation:vl-policy .30s .045s var(--ease) both}
  html[data-animations="on"] :is(.project-card:focus-visible,.project-card:hover) .card-title h3::after,html[data-animations="on"] .resource-link:is(:hover,:focus-visible)::after{transform:scaleX(1)}
  html[data-animations="on"] :is(.project-card:focus-visible,.project-card:hover) .card-arrow .arrow,html[data-animations="on"] .next-project a:is(:hover,:focus-visible) .arrow{animation:vl-arrow-through .34s var(--ease)}
  @media(hover:hover) and (pointer:fine){
-  html[data-animations="on"] .project-card:hover .card-image img{transform:scale(1.052)}
   html[data-animations="on"] .button:hover .arrow{transform:translateX(3px)}
   html[data-animations="on"] :is(.resource-link,.mast-github):hover .arrow{transform:translate(2px,-2px)}
  }
