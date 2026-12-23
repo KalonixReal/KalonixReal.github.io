@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://kalonixreal.github.io/VerifierLab/</loc></url>
-<url><loc>https://kalonixreal.github.io/VerifierLab/projects/aggressive-pawn/</loc></url>
-<url><loc>https://kalonixreal.github.io/VerifierLab/projects/grammar-engine/</loc></url>
-<url><loc>https://kalonixreal.github.io/VerifierLab/projects/nzoi-enhanced/</loc></url>
-<url><loc>https://kalonixreal.github.io/VerifierLab/projects/scenestudy/</loc></url>
-<url><loc>https://kalonixreal.github.io/VerifierLab/projects/capman/</loc></url>
+  <url><loc>https://kalonixreal.github.io/VerifierLab/</loc></url>
+  <url><loc>https://kalonixreal.github.io/VerifierLab/projects/different-pawns/</loc></url>
+  <url><loc>https://kalonixreal.github.io/VerifierLab/projects/grammar-engine/</loc></url>
+  <url><loc>https://kalonixreal.github.io/VerifierLab/projects/nzoi-enhanced/</loc></url>
+  <url><loc>https://kalonixreal.github.io/VerifierLab/projects/scenestudy/</loc></url>
 </urlset>
