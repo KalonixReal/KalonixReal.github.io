@@ -1,9 +1,8 @@
-/* VerifierLab. No third-party runtime, analytics, or outbound requests. */
+/* Verifier Lab. No third-party runtime, analytics, or outbound requests. */
 (() => {
   'use strict';
   const root = document.documentElement;
   const banner = document.querySelector('#cookie-preferences');
-  const motion = document.querySelector('#motion-choice');
   const status = document.querySelector('#preference-status');
   const openButtons = [...document.querySelectorAll('.cookie-trigger')];
   const key = 'vl_motion_v1';
@@ -14,7 +13,8 @@
     try {
       const value = document.cookie.split(';').map(v => v.trim()).find(v => v.startsWith(key + '='));
       const result = value ? value.slice(key.length + 1) : '';
-      return ['system','reduced'].includes(result) ? result : '';
+      // Old motion cookies were set only after consent. Read without extending expiry.
+      return ['accepted','system','reduced'].includes(result) ? result : '';
     } catch { return ''; }
   }
   function tabDeclined() {
@@ -28,16 +28,17 @@
       document.cookie = key+'='+value+'; Max-Age='+age+'; Path='+path+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
     } catch { /* browsing remains available when cookies are blocked */ }
   }
-  let current = saved() || 'system';
+  let current = saved();
   function apply() {
-    root.dataset.motion = current;
+    // Follow the device; a previously saved reduced-motion choice remains a floor.
+    root.dataset.motion = current==='reduced' ? 'reduced' : 'system';
     root.dataset.animations = (current==='reduced'||reduced.matches) ? 'off' : 'on';
   }
   apply();
   if (reduced.addEventListener) reduced.addEventListener('change',apply);
   else if (reduced.addListener) reduced.addListener(apply);
 
-  if (banner && motion && status) {
+  if (banner && status) {
     let opener = null;
     const adjust = () => {
       if(!banner.hidden) root.style.setProperty('--consent-space', Math.ceil(banner.getBoundingClientRect().height+18)+'px');
@@ -47,7 +48,7 @@
       root.classList.toggle('consent-open', show);
       openButtons.forEach(b => { b.hidden = false; b.setAttribute('aria-expanded', String(show)); });
       if (show) {
-        opener = trigger || null; motion.value = current;
+        opener = trigger || null;
         banner.classList.add('consent-arrival'); adjust();
         if (trigger) {
           const title=banner.querySelector('h2');
@@ -67,12 +68,12 @@
       const button = e.target.closest('[data-consent]');
       if(!button) return;
       if(button.dataset.consent==='yes') {
-        current=motion.value==='reduced'?'reduced':'system'; apply();
-        write(current, 180*24*60*60); setRefusal(false);
-        status.textContent=saved()===current ? 'Motion preference saved.' : 'Motion preference applied to this page. The browser did not save a cookie.';
+        current=current==='reduced'?'reduced':'accepted';
+        write(current, 180*24*60*60); setRefusal(false); apply();
+        status.textContent=saved()===current ? 'Cookie choice saved for six months.' : 'Notice dismissed on this page. Your browser did not save a cookie.';
       } else {
-        current='system'; apply(); if(saved()) write('',0); setRefusal(true);
-        status.textContent='Optional cookie declined. Device motion settings apply.';
+        write('',0); current=''; setRefusal(true); apply();
+        status.textContent='Optional cookie declined. Notice dismissed for this tab.';
       }
       toggle(false);
     });
